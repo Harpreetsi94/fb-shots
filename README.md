@@ -73,12 +73,11 @@ No API keys. No cloud services. No paid subscriptions. Everything runs on your m
 
 > The GUI uses a dark theme with a blue accent (`FB-Shots Studio`, `1240x920`).
 
-| | |
-|---|---|
-| **Controls** — source, output, clips, scoring profile, gameplay tuning, transcription, export | **Results** — per-clip window, duration, score and reason |
-| ![Controls panel](docs/studio-controls.png) | ![Results table](docs/studio-results.png) |
+**Controls** — source (local file or YouTube URL), output folder, clip settings, scoring
+profile, gameplay tuning, transcription and export options on the left; live pipeline
+progress, console and results on the right.
 
-*(Replace the paths above with your own screenshots once you capture them.)*
+![FB-Shots Studio controls](docs/studio-controls.png)
 
 ---
 
