@@ -1,7 +1,7 @@
 # FB-Shots
 
 [![CI](https://github.com/Harpreetsi94/fb-shots/actions/workflows/ci.yml/badge.svg)](https://github.com/Harpreetsi94/fb-shots/actions/workflows/ci.yml)
-[![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Topics](https://img.shields.io/badge/topics-video%20editing%2C%20ffmpeg%2C%20shorts-red.svg)](https://github.com/Harpreetsi94/fb-shots/topics)
 
@@ -90,7 +90,7 @@ progress, console and results on the right.
 
 | Requirement | Notes |
 |---|---|
-| **Python 3.9+** | 3.10+ recommended |
+| **Python 3.10+** | 3.11+ recommended |
 | **FFmpeg + FFprobe** | Must be on `PATH`. `winget install Gyan.FFmpeg` |
 | **faster-whisper** | Transcription (optional — skip with `--no-transcription`) |
 | **PyTorch** | Optional, for CUDA-accelerated motion analysis |
@@ -446,7 +446,7 @@ scene snapping, crop geometry, clip duration/overlap rules, fallback-window uniq
 (a v3 regression) and the motion index.
 
 A GitHub Actions workflow runs the same suite plus byte-compilation and `--help` checks on
-every push and pull request, across Python 3.9–3.12.
+every push and pull request, across Python 3.10–3.13.
 
 ---
 
