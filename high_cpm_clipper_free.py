@@ -7,8 +7,8 @@ import math
 from pathlib import Path
 
 # ─── CONFIG ───────────────────────────────────────────────────
-VIDEO_PATH   = "D:\AI projects\YT\Download-Simply-Videos-From-YouTube\downloads\GrandTheftAuto6UnderwaterWorld-DivingGameplay-GTA6.mp4"
-OUTPUT_DIR   = Path("D:\AI projects\FB-shots\shorts_output")
+VIDEO_PATH   = ""
+OUTPUT_DIR   = Path(__file__).resolve().parent / "shorts_output"
 NUM_CLIPS    = 5
 MIN_DUR      = 15
 MAX_DUR      = 58
@@ -268,6 +268,11 @@ def main():
         video = sys.argv[1]
     else:
         video = VIDEO_PATH
+
+    if not video:
+        print("No input video given.")
+        print("Usage: python high_cpm_clipper_free.py <video.mp4>")
+        sys.exit(1)
 
     if not Path(video).exists():
         print(f"Video not found: {video}")

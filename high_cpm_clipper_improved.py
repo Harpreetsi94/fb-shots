@@ -26,8 +26,8 @@ from typing import Optional
 
 # ----------------------------- DEFAULTS -----------------------------
 
-DEFAULT_VIDEO = r"D:\AI projects\YT\Download-Simply-Videos-From-YouTube\downloads\GrandTheftAuto6UnderwaterWorld-DivingGameplay-GTA6.mp4"
-DEFAULT_OUTPUT = r"D:\AI projects\FB-shots\shorts_output"
+DEFAULT_VIDEO = ""
+DEFAULT_OUTPUT = str(Path(__file__).resolve().parent / "shorts_output")
 
 NUM_CLIPS = 5
 MIN_DUR = 15.0
@@ -525,10 +525,15 @@ def main():
         logging.info("Input:  %s", video_path)
         logging.info("Output: %s", output_dir.resolve())
 
+        if not args.video:
+            raise FileNotFoundError(
+                "No input video given. Usage: "
+                "python high_cpm_clipper_improved.py <video.mp4>"
+            )
         if not video_path.is_file():
             raise FileNotFoundError(
                 f"Input video does not exist:\n{video_path}\n"
-                "Pass the video path as an argument or update DEFAULT_VIDEO."
+                "Pass the video path as an argument."
             )
         if args.clips < 1:
             raise ValueError("--clips must be at least 1.")

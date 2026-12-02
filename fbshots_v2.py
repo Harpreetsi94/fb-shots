@@ -72,7 +72,7 @@ LOG = logging.getLogger("fbshots")
 class Config:
     """All tunables in one place. Override from CLI or a JSON config file."""
     video: str = ""
-    output: str = r"D:\AI projects\FB-shots\shorts_output"
+    output: str = str(Path(__file__).resolve().parent / "shorts_output")
 
     num_clips: int = 5
     min_duration: float = 15.0
