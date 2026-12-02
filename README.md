@@ -103,7 +103,7 @@ FFmpeg is looked up on `PATH` first, then these fallbacks:
 ## Installation
 
 ```bash
-git clone https://github.com/virgoharpreet/fb-shots.git
+git clone https://github.com/Harpreetsi94/fb-shots.git
 cd fb-shots
 
 python -m venv .venv
