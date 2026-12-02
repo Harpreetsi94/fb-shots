@@ -1,9 +1,14 @@
 # FB-Shots
 
-**Free, fully local AI-assisted vertical video clipper for YouTube Shorts / Reels / TikTok.**
+[![CI](https://github.com/Harpreetsi94/fb-shots/actions/workflows/ci.yml/badge.svg)](https://github.com/Harpreetsi94/fb-shots/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Topics](https://img.shields.io/badge/topics-video%20editing%2C%20ffmpeg%2C%20shorts-red.svg)](https://github.com/Harpreetsi94/fb-shots/topics)
+
+**Free, fully local AI-assisted video clipper for YouTube Shorts / Reels / TikTok.**
 
 FB-Shots takes a long video (or a YouTube link), finds the most interesting moments
-with a motion-first scoring engine, and exports 9:16 clips at `1080x1920` with smart
+with a motion-first scoring engine, and exports square `1920x1920` clips with smart
 reframing and scene-aligned cut points.
 
 No API keys. No cloud services. No paid subscriptions. Everything runs on your machine.
@@ -39,7 +44,7 @@ No API keys. No cloud services. No paid subscriptions. Everything runs on your m
 - **Motion-first highlight detection** — ranks windows by sustained motion energy, motion
   variance and action-beat peaks instead of naive keyword matching. Static cutscene dialogue
   is pushed down automatically.
-- **Smart reframing** — the 9:16 crop window *tracks* the active content (motion + contrast
+- **Smart reframing** — the crop window *tracks* the active content (motion + contrast
   saliency) with a smoothed, speed-limited pan, instead of sitting dead-centre.
 - **Scene-aware boundaries** — clip start/end points snap to real scene transitions so cuts
   land on a natural beat.
@@ -109,14 +114,15 @@ python -m venv .venv
 .venv\Scripts\activate        # Windows
 # source .venv/bin/activate   # macOS / Linux
 
-pip install faster-whisper tqdm numpy torch yt-dlp
+pip install -r requirements.txt
 ```
 
-Optional but recommended:
+`requirements.txt` covers the engine (`faster-whisper`, `tqdm`, `numpy`), GPU acceleration
+(`torch`), YouTube downloads (`yt-dlp`) and the optional GUI drag & drop (`tkinterdnd2`).
 
-```bash
-pip install tkinterdnd2       # native drag & drop in the GUI
-```
+> **PyTorch note** — the default PyPI wheel is CPU-only. For NVIDIA GPU acceleration install
+> the CUDA build that matches your driver from <https://pytorch.org/get-started/locally/>.
+> The engine works fine without a GPU; it just falls back to CPU paths.
 
 > The GUI uses the Python standard-library `tkinter` module. On Linux install it with
 > `sudo apt install python3-tk`.
@@ -189,7 +195,7 @@ python fbshots_v5.py input.mp4 --dry-run
         └──────┬───────┘
                ▼
         ┌──────────────┐
-        │ 8. EXPORT    │  h264_nvenc / libx264 → 1080x1920 MP4 + AAC
+        │ 8. EXPORT    │  h264_nvenc / libx264 → 1920x1920 MP4 + AAC
         └──────────────┘
 ```
 
@@ -277,7 +283,7 @@ Motion-primary scoring combines:
 | Flag | Default | Description |
 |---|---|---|
 | `--reframe` | `smart` | `smart` (tracking), `center`, `none` |
-| `--width` / `--height` | `1080` / `1920` | Output resolution (must be even) |
+| `--width` / `--height` | `1920` / `1920` | Output resolution (must be even) |
 | `--fps` | `30` | Output frame rate |
 | `--crf` | `21` | x264 quality (lower = better) |
 | `--preset` | `medium` | x264 preset |
@@ -299,7 +305,7 @@ Each run writes into the output folder:
 
 ```
 shorts_output/
-├── short_01.mp4      # exported 9:16 clip
+├── short_01.mp4      # exported 1:1 (1920x1920) clip
 ├── short_02.mp4
 ├── short_03.mp4
 ├── clips.json        # full report: config, timings, per-clip metrics, pan paths
@@ -365,6 +371,11 @@ FB-shots/
 ├── fbshots_v2.py                   # Previous engine — smart reframing baseline
 ├── high_cpm_clipper_improved.py    # Legacy standalone clipper (pre-v2)
 ├── high_cpm_clipper_free.py        # Original prototype
+├── requirements.txt                # Python dependencies
+├── scripts/
+│   └── test_engine_core.py         # Smoke tests for the engine core (no FFmpeg needed)
+├── .github/workflows/ci.yml        # CI: byte-compile + CLI checks + smoke tests
+├── docs/                           # Screenshots used by the README
 ├── shorts_output/                  # Default output folder
 └── upload/                         # Staging folder for finished clips
 ```
@@ -377,7 +388,7 @@ FB-shots/
 | **v4** | Fixed duplicate fallback windows, hard `--max-duration`, scene-boundary detection, hook bonus, duration variety, `--dry-run`, O(1) motion index |
 | **v3** | Scoring profiles (`high-cpm` / `general` / `gaming`), scene detection, NVENC→CPU fallback, live FFmpeg progress |
 | **v2** | Smart reframing with saliency tracking, word-boundary keyword matching, whole-window scoring, JSON sidecar |
-| **prototype** | Basic keyword scoring + centre crop → 9:16 |
+| **prototype** | Basic keyword scoring + centre crop → 1:1 |
 
 ---
 
@@ -417,6 +428,25 @@ That was a v3 bug (fallback windows collapsing onto one timestamp) — fixed in 
 
 **YouTube says "sign in to confirm you're not a bot"**
 See [YouTube Bot-Check / Cookies](#youtube-bot-check--cookies).
+
+---
+
+## Testing
+
+The engine's pure-Python logic (scoring, clip selection, reframing geometry, keyword
+matching) is covered by a smoke-test suite that runs **without FFmpeg, a GPU or a source
+video**:
+
+```bash
+python scripts/test_engine_core.py
+```
+
+It verifies config validation, word-boundary keyword matching, motion-primary scoring,
+scene snapping, crop geometry, clip duration/overlap rules, fallback-window uniqueness
+(a v3 regression) and the motion index.
+
+A GitHub Actions workflow runs the same suite plus byte-compilation and `--help` checks on
+every push and pull request, across Python 3.9–3.12.
 
 ---
 

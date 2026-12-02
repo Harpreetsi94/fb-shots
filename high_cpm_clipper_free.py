@@ -247,14 +247,14 @@ def select_clips(segments: list[dict], audio_energy: list[float],
 
 
 def cut_clip(ffmpeg: str, video: str, start: float, end: float, out_path: Path):
-    """Cut + reframe to 9:16 (1080x1920) vertical Shorts."""
+    """Cut + reframe to 1:1 (1920x1920) square video."""
     duration = end - start
     cmd = [
         ffmpeg, "-y",
         "-ss", str(start),
         "-i", video,
         "-t", str(duration),
-        "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1:1",
+        "-vf", "scale=1920:1920:force_original_aspect_ratio=increase,crop=1920:1920,setsar=1:1",
         "-c:v", "libx264", "-preset", "fast", "-crf", "23",
         "-c:a", "aac", "-b:a", "128k",
         "-movflags", "+faststart",
@@ -307,7 +307,7 @@ def main():
 
     # 5. Summary
     print(f"\nDone! {len(clips)} clips saved in: {OUTPUT_DIR.resolve()}")
-    print("All clips are 9:16 (1080x1920) - ready for YouTube Shorts.\n")
+    print("All clips are 1:1 (1920x1920) square video.\n")
     for i, c in enumerate(clips, 1):
         print(f"  short_{i:02d}.mp4  [{c['duration']:.0f}s]  score={c['score']}  {c['reason']}")
 

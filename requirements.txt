@@ -1,0 +1,14 @@
+# ── Core engine (fbshots_v5.py, fbshots_v2-v4.py) ──────────────────
+faster-whisper>=1.0.0
+tqdm>=4.65.0
+numpy>=1.24.0
+
+# ── GPU acceleration for motion analysis (optional on CPU-only) ────
+# Install the CUDA build for your environment from https://pytorch.org
+torch>=2.0.0
+
+# ── YouTube download helper (youtube_download.py) ───────────────────
+yt-dlp>=2024.1.0
+
+# ── GUI (optional, improves drag & drop) ───────────────────────────
+tkinterdnd2>=0.4.0

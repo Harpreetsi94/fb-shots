@@ -93,7 +93,7 @@ class Config:
     target_duration: float = 34.0         # ideal clip length (Shorts sweet spot)
 
     # Reframing
-    out_width: int = 1080
+    out_width: int = 1920
     out_height: int = 1920
     reframe: str = "smart"                # smart | center | none
     pan_speed: float = 0.18               # max crop shift per second (fraction of width)
@@ -747,8 +747,8 @@ def compute_geometry(cfg: Config, src_w: int, src_h: int) -> Geometry:
       scale = max(W / src_w, H / src_h)
       scaled_w = src_w * scale,  scaled_h = src_h * scale
 
-    For 2560x1440 -> 1080x1920: scale = max(0.4219, 1.3333) = 1.3333,
-    so scaled frame = 3413 x 1920.  The 9:16 crop is 1080 wide out of 3413,
+    For 2560x1440 -> 1920x1920: scale = max(0.75, 1.3333) = 1.3333,
+    so scaled frame = 3413 x 1920.  The 1:1 crop is 1920 wide out of 3413,
     leaving 2333 px of horizontal travel.
     """
     out_w, out_h = cfg.out_width, cfg.out_height

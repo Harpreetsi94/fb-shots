@@ -164,7 +164,7 @@ class Config:
     static_cutoff: float = 6.0            # motion below this counts as "static"
 
     # Reframing
-    out_width: int = 1080
+    out_width: int = 1920
     out_height: int = 1920
     reframe: str = "smart"                # smart | center | none
     pan_speed: float = 0.18               # max crop shift per second (fraction of width)
@@ -1112,8 +1112,13 @@ def _gameplay_score(stats: dict, speech_ratio: float,
         reasons.append("dynamic")
     if active_n > 0.6:
         reasons.append("continuous action")
+    # Report the static/dialogue penalty whenever it was applied, not just
+    # when it is severe. A window that lost points for being static should
+    # say so in the results table, otherwise the score looks unexplained.
     if static > 0.5:
         reasons.append("static/dialogue")
+    elif static > 0.0:
+        reasons.append("low motion")
     if not reasons:
         reasons.append("moderate activity")
 
@@ -1328,8 +1333,8 @@ def compute_geometry(cfg: Config, src_w: int, src_h: int) -> Geometry:
       scale = max(W / src_w, H / src_h)
       scaled_w = src_w * scale,  scaled_h = src_h * scale
 
-    For 2560x1440 -> 1080x1920: scale = max(0.4219, 1.3333) = 1.3333,
-    so scaled frame = 3413 x 1920.  The 9:16 crop is 1080 wide out of 3413,
+    For 2560x1440 -> 1920x1920: scale = max(0.75, 1.3333) = 1.3333,
+    so scaled frame = 3413 x 1920.  The 1:1 crop is 1920 wide out of 3413,
     leaving 2333 px of horizontal travel.
     """
     out_w, out_h = cfg.out_width, cfg.out_height

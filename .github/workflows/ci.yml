@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test on Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Byte-compile every script
+        run: |
+          python -m py_compile \
+            fb_studio.py \
+            fbshots_v5.py \
+            fbshots_v4.py \
+            fbshots_v3.py \
+            fbshots_v2.py \
+            youtube_download.py \
+            high_cpm_clipper_improved.py \
+            high_cpm_clipper_free.py
+
+      - name: Verify CLI entry points respond to --help
+        run: |
+          python fbshots_v5.py --help
+          python fbshots_v4.py --help
+          python fbshots_v3.py --help
+          python fbshots_v2.py --help
+          python high_cpm_clipper_improved.py --help
+
+      - name: Verify engine core logic
+        run: python scripts/test_engine_core.py
+
+      - name: Upload Python logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-logs
+          path: |
+            **/clipper.log
+          if-no-files-found: ignore

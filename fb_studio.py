@@ -622,7 +622,7 @@ class Studio:
         vid.columnconfigure(1, weight=1)
 
         self.var_reframe = StringVar(value="smart")
-        self.var_width = IntVar(value=1080)
+        self.var_width = IntVar(value=1920)
         self.var_height = IntVar(value=1920)
         self.var_fps = IntVar(value=30)
         self.var_crf = IntVar(value=21)
@@ -856,10 +856,10 @@ class Studio:
         except ValueError:
             self.lbl_quality_hint.configure(text="Custom format selector")
             return
-        # The engine outputs 1080x1920, so anything above 1080p gives the
-        # reframer extra pixels to crop from.
+        # The engine outputs 1920x1920, so a source wider than 1920px gives
+        # the reframer extra pixels to crop from.
         if h >= 2160:
-            note = "4K source — best for 1080×1920 crops"
+            note = "4K source — best for 1920×1920 crops"
         elif h >= 1440:
             note = "2K source — extra detail for crops"
         elif h >= 1080:

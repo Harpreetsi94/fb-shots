@@ -455,8 +455,8 @@ def cut_clip(ffmpeg: str, video: str, start: float, end: float, out_path: Path) 
     # Scale/crop to vertical 9:16. This is a center crop; it does not perform
     # subject tracking or automatic face/gameplay action reframing.
     vf = (
-        "scale=1080:1920:force_original_aspect_ratio=increase,"
-        "crop=1080:1920,setsar=1:1"
+        "scale=1920:1920:force_original_aspect_ratio=increase,"
+        "crop=1920:1920,setsar=1:1"
     )
     cmd = [
         ffmpeg, "-hide_banner", "-y", "-ss", f"{start:.3f}", "-i", video,
