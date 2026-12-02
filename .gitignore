@@ -1,0 +1,45 @@
+# ── Python ──────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ── Project output ──────────────────────────────────────────────────
+shorts_output/
+v2_output/
+upload/
+old shorts/
+New folder/
+
+# Runtime artefacts
+*.log
+clips.json
+
+# ── Large binaries / installers ─────────────────────────────────────
+*.exe
+*.msi
+*.winmd
+*.part
+
+# ── Media cache ─────────────────────────────────────────────────────
+*.mp4
+*.mkv
+*.mov
+*.webm
+*.avi
+*.m4v
+*.wmv
+*.flv
+
+# ── Cookies / secrets ───────────────────────────────────────────────
+cookies.txt
+*.cookies
+.env
+
+# ── Editors / OS ────────────────────────────────────────────────────
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
