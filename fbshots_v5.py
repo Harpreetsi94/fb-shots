@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-FB-Shots v5 — Free local vertical Shorts clipper, tuned for GTA-6-style
+FB-Shots v5 — Free local square (1:1) Shorts clipper, tuned for GTA-6-style
 open-world gameplay footage.
 
 WHY v5 EXISTS
@@ -1575,7 +1575,7 @@ def export_clips(ffmpeg: str, video: str, clips: list[Clip], output_dir: Path,
 
 def parse_args(argv: Optional[Iterable[str]] = None) -> Config:
     p = argparse.ArgumentParser(
-        description="FB-Shots v5 — free local vertical clipper, motion-primary for GTA-6-style gameplay.",
+        description="FB-Shots v5 — free local square (1:1) clipper, motion-primary for GTA-6-style gameplay.",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter)
     p.add_argument("video", nargs="?", default="", help="Input video file")
     p.add_argument("--output", default=Config.output)
@@ -1667,7 +1667,7 @@ def main(argv: Optional[Iterable[str]] = None) -> int:
         output_dir.mkdir(parents=True, exist_ok=True)
         setup_logging(output_dir)
         LOG.info("=" * 66)
-        LOG.info("FB-SHOTS v%s  |  free local vertical clipper", VERSION)
+        LOG.info("FB-SHOTS v%s  |  free local square clipper", VERSION)
         LOG.info("Profile: %s  |  %s", cfg.profile,
                  "motion-primary gameplay scoring" if cfg.profile in MOTION_PRIMARY_PROFILES
                  else "keyword-niche scoring")

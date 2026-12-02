@@ -84,6 +84,12 @@ progress, console and results on the right.
 
 ![FB-Shots Studio controls](docs/studio-controls.png)
 
+**Status** — a run in progress: pipeline stage bars on the right, colour-coded console log
+showing the selected clip windows, scores and per-clip motion metrics, and live export
+progress.
+
+![FB-Shots Studio status](docs/studio-status.png)
+
 ---
 
 ## Requirements
@@ -373,7 +379,8 @@ FB-shots/
 ├── high_cpm_clipper_free.py        # Original prototype
 ├── requirements.txt                # Python dependencies
 ├── scripts/
-│   └── test_engine_core.py         # Smoke tests for the engine core (no FFmpeg needed)
+│   ├── test_engine_core.py         # Smoke tests for the engine core (no FFmpeg needed)
+│   └── capture_screenshot.py       # Regenerates the README screenshots
 ├── .github/workflows/ci.yml        # CI: byte-compile + CLI checks + smoke tests
 ├── docs/                           # Screenshots used by the README
 ├── shorts_output/                  # Default output folder
@@ -447,6 +454,15 @@ scene snapping, crop geometry, clip duration/overlap rules, fallback-window uniq
 
 A GitHub Actions workflow runs the same suite plus byte-compilation and `--help` checks on
 every push and pull request, across Python 3.10–3.13.
+
+### Regenerating the screenshots
+
+```bash
+python scripts/capture_screenshot.py docs/studio-status.png <source-video.mp4>
+```
+
+The script launches the GUI, starts a real processing run, waits for the pipeline to
+advance and captures the window. Requires Pillow.
 
 ---
 

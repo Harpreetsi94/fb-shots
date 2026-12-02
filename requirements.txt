@@ -12,3 +12,6 @@ yt-dlp>=2024.1.0
 
 # ── GUI (optional, improves drag & drop) ───────────────────────────
 tkinterdnd2>=0.4.0
+
+# ── Development (optional — only needed to regenerate screenshots) ─
+Pillow>=10.0.0

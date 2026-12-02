@@ -2,7 +2,7 @@
 """
 FB-Shots Studio — Interactive GUI for fbshots_v5.py
 
-A desktop front-end for the vertical Shorts clipper:
+A desktop front-end for the square (1:1) Shorts clipper:
 
   * Browse for the source video (native file dialog, with drag & drop support
     on Windows via the shell).
@@ -334,7 +334,7 @@ class Studio:
     # ── Left panel: controls ──────────────────────────────────────────
     def _build_left(self, parent: ttk.Frame) -> None:
         ttk.Label(parent, text="FB-Shots Studio", style="Title.TLabel").pack(anchor=W)
-        ttk.Label(parent, text="Vertical Shorts clipper — motion-primary gameplay scoring",
+        ttk.Label(parent, text="Square 1:1 clipper — motion-primary gameplay scoring",
                   style="Sub.TLabel").pack(anchor=W, pady=(0, 10))
 
         # ── Source video ──
